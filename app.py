@@ -1,10 +1,10 @@
 import streamlit as st
 import random
 
-# Configurações da página (título que aparece na aba do navegador)
+# Configurações da página
 st.set_page_config(page_title="Para o meu Bobby Hobbit ❤️", page_icon="💖")
 
-# Estilização básica para deixar mais "fofo"
+# Estilização
 st.markdown("""
     <style>
     .main {
@@ -20,29 +20,36 @@ st.markdown("""
     </style>
     """, unsafe_allow_html=True)
 
-st.title("💖 Razões pelas quais eu amo você")
+st.title("💖 Razões pelas quais eu amo meu Bebezinho Bobby Hobbit")
 st.write("Sempre que bater a saudade ou quiser um sorriso, clique no botão abaixo.")
 
-# Sua lista personalizada de motivos
+# 1. Sua lista de motivos
 motivos = [
     "Suas covinhas fofas.",
     "Suas mãozinhas de bebê",
     "Pela forma como você consegue me fazer rir mesmo nos dias difíceis.",
+    "Pela forma que você acha que pode conquistar tudo (e vai)",
     "Pelas nossas conversas que parecem durar apenas minutos, de tão boas.",
     "Pelo simples fato de você ser quem você é.",
-    # Adicione quantos motivos você quiser aqui!
 ]
 
-# Botão interativo
-if st.button('Gerar um motivo especial'):
-    escolha = random.choice(motivos)
-    
-    # Efeito visual de balões subindo na tela
-    st.balloons()
-    
-    # Exibe o motivo em um destaque bonito
-    st.info(f"✨ {escolha}")
+# 2. Inicializar a memória do site (Session State) para não repetir
+if 'lista_misturada' not in st.session_state or len(st.session_state.lista_misturada) == 0:
+    st.session_state.lista_misturada = motivos.copy()
+    random.shuffle(st.session_state.lista_misturada)
 
-# Rodapé carinhoso
+# 3. Botão único que retira um item sem repetir
+if st.button('Gerar um motivo especial'):
+    # Pega o último item e remove da lista temporária
+    escolha = st.session_state.lista_misturada.pop()
+    
+    st.balloons()
+    st.info(f"✨ {escolha}")
+    
+    # Aviso caso os motivos acabem (para ele saber que vai recomeçar)
+    if len(st.session_state.lista_misturada) == 0:
+        st.write("Você viu todos os motivos! Clique novamente para recomeçar. 🥰")
+
+# Rodapé
 st.markdown("---")
 st.caption("Feito com ❤️ e Python especialmente para você.")
